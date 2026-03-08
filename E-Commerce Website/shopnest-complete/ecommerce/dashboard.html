@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - ShopNest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background: var(--off-white); }
+    /* Hide all section wrappers except first */
+    .admin-section-wrapper { display: none; }
+    .admin-section-wrapper:first-child { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">🛍</div>
+        <span class="logo-text">Shop<span>Nest</span></span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html">← Back to Store</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="cart.html" class="cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" style="display:none;">0</span>
+        </a>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <a href="index.html">🏠 Back to Store</a>
+    <a href="logout" onclick="logout();return false;">🔓 Logout</a>
+  </div>
+</nav>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dashboard-sidebar">
+    <div style="padding:20px 24px 16px;">
+      <div style="font-family:var(--font-display);color:var(--white);font-size:1.1rem;margin-bottom:4px;">Admin Panel</div>
+      <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">ShopNest Management</div>
+    </div>
+    <div class="dashboard-nav-title">NAVIGATION</div>
+    <nav class="dashboard-nav">
+      <a href="#" class="active" data-section="section-overview">
+        <span class="nav-icon">📊</span> Overview
+      </a>
+      <a href="#" data-section="section-products">
+        <span class="nav-icon">📦</span> Products
+      </a>
+      <a href="#" data-section="section-add-product">
+        <span class="nav-icon">➕</span> Add Product
+      </a>
+      <a href="#" data-section="section-orders">
+        <span class="nav-icon">🛒</span> Orders
+      </a>
+      <a href="#" data-section="section-customers">
+        <span class="nav-icon">👥</span> Customers
+      </a>
+    </nav>
+    <div style="padding:24px;margin-top:auto;">
+      <div style="background:rgba(244,160,32,0.1);border:1px solid rgba(244,160,32,0.2);border-radius:10px;padding:16px;">
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.6);">Logged in as</div>
+        <div style="font-weight:600;color:var(--white);margin-top:4px;" id="admin-name">Admin</div>
+        <button class="btn btn-outline btn-sm btn-full" style="margin-top:12px;color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-main">
+
+    <!-- ===== OVERVIEW SECTION ===== -->
+    <div class="admin-section-wrapper" id="section-overview">
+      <div class="dashboard-header">
+        <h1>Dashboard Overview</h1>
+        <p>Welcome back! Here's what's happening today.</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-icon blue">📦</div>
+          <div>
+            <div class="stat-card-number" id="stat-products">12</div>
+            <div class="stat-card-label">Total Products</div>
+            <div class="stat-card-change change-up">↑ 3 this month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon amber">🛒</div>
+          <div>
+            <div class="stat-card-number">284</div>
+            <div class="stat-card-label">Total Orders</div>
+            <div class="stat-card-change change-up">↑ 12% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon green">💰</div>
+          <div>
+            <div class="stat-card-number">₹1.2L</div>
+            <div class="stat-card-label">Revenue</div>
+            <div class="stat-card-change change-up">↑ 8.3% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon red">👥</div>
+          <div>
+            <div class="stat-card-number">892</div>
+            <div class="stat-card-label">Customers</div>
+            <div class="stat-card-change change-up">↑ 24 new today</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="admin-section">
+        <div class="admin-section-header">
+          <h3>Recent Activity</h3>
+          <span class="badge badge-accent">Live</span>
+        </div>
+        <div class="admin-section-body">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--off-white);border-radius:8px;">
+              <span style="font-size:1.4rem;">🛒</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:0.9rem;">New order #1084 placed</div><div style="font-size:0.8rem;color:var(--gray-400);">2 minutes ago · ₹4,298</div></div>
+              <span class="badge badge-success">New</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--off-white);border-radius:8px;">
+              <span style="font-size:1.4rem;">👤</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:0.9rem;">New customer registered</div><div style="font-size:0.8rem;color:var(--gray-400);">15 minutes ago · priya@example.com</div></div>
+              <span class="badge badge-primary">User</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--off-white);border-radius:8px;">
+              <span style="font-size:1.4rem;">⭐</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:0.9rem;">New review submitted</div><div style="font-size:0.8rem;color:var(--gray-400);">1 hour ago · Wireless Headphones · 5 stars</div></div>
+              <span style="color:var(--accent);">★★★★★</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--off-white);border-radius:8px;">
+              <span style="font-size:1.4rem;">📦</span>
+              <div style="flex:1;"><div style="font-weight:600;font-size:0.9rem;">Order #1079 shipped</div><div style="font-size:0.8rem;color:var(--gray-400);">3 hours ago · Estimated delivery: Tomorrow</div></div>
+              <span class="badge" style="background:#e3f0ff;color:#2563eb;">Shipped</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRODUCTS SECTION ===== -->
+    <div class="admin-section-wrapper" id="section-products">
+      <div class="dashboard-header">
+        <h1>Product Management</h1>
+        <p>View, edit, and delete products from your store.</p>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-header">
+          <h3>All Products (<span id="stat-products-2">0</span>)</h3>
+          <button class="btn btn-primary btn-sm" data-section="section-add-product" onclick="showSection('section-add-product')">
+            + Add Product
+          </button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Rating</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-table">
+              <!-- Rows rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADD PRODUCT SECTION ===== -->
+    <div class="admin-section-wrapper" id="section-add-product">
+      <div class="dashboard-header">
+        <h1>Add New Product</h1>
+        <p>Fill in the form below to add a new product to your store.</p>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-header">
+          <h3>Product Information</h3>
+        </div>
+        <div class="admin-section-body">
+          <form id="add-product-form" class="add-product-form">
+            <div class="form-group">
+              <label class="form-label">Product Name *</label>
+              <input type="text" id="ap-name" class="form-input" placeholder="e.g. Wireless Bluetooth Speaker" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select id="ap-category" class="form-input" required>
+                <option value="">Select category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Sports">Sports</option>
+                <option value="Books">Books</option>
+                <option value="Beauty">Beauty</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Selling Price (₹) *</label>
+              <input type="number" id="ap-price" class="form-input" placeholder="e.g. 1999" required min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Original Price (₹) *</label>
+              <input type="number" id="ap-original-price" class="form-input" placeholder="e.g. 2999" required min="1">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Product Image URL</label>
+              <input type="url" id="ap-image" class="form-input" placeholder="https://images.unsplash.com/...">
+              <small style="color:var(--gray-400);font-size:0.8rem;margin-top:4px;display:block;">Leave blank to use a placeholder image. Use Unsplash or similar for best results.</small>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Product Description</label>
+              <textarea id="ap-description" class="form-input" rows="4" placeholder="Describe the product features, specifications, and benefits..." style="resize:vertical;"></textarea>
+            </div>
+            <div class="full-width" style="display:flex;gap:12px;">
+              <button type="submit" class="btn btn-primary" style="min-width:160px;">
+                <i class="fas fa-plus"></i> Add Product
+              </button>
+              <button type="reset" class="btn btn-outline">Reset Form</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ORDERS SECTION ===== -->
+    <div class="admin-section-wrapper" id="section-orders">
+      <div class="dashboard-header">
+        <h1>Orders</h1>
+        <p>Manage and track all customer orders.</p>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-header">
+          <h3>Recent Orders</h3>
+          <span class="badge badge-accent">284 total</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>#1084</td><td>Priya Sharma</td><td>2 items</td><td>₹4,298</td><td>Today, 2:45 PM</td><td><span class="badge badge-success">New</span></td><td><button class="btn btn-sm btn-secondary">View</button></td></tr>
+              <tr><td>#1083</td><td>Rahul Gupta</td><td>1 item</td><td>₹2,999</td><td>Today, 11:20 AM</td><td><span class="badge" style="background:#e3f0ff;color:#2563eb;">Processing</span></td><td><button class="btn btn-sm btn-secondary">View</button></td></tr>
+              <tr><td>#1082</td><td>Ananya Singh</td><td>3 items</td><td>₹8,796</td><td>Yesterday</td><td><span class="badge" style="background:#fff3e0;color:#e65100;">Shipped</span></td><td><button class="btn btn-sm btn-secondary">View</button></td></tr>
+              <tr><td>#1081</td><td>Vikram Patel</td><td>1 item</td><td>₹1,299</td><td>Yesterday</td><td><span class="badge badge-success">Delivered</span></td><td><button class="btn btn-sm btn-secondary">View</button></td></tr>
+              <tr><td>#1080</td><td>Meera Joshi</td><td>2 items</td><td>₹5,498</td><td>2 days ago</td><td><span class="badge badge-success">Delivered</span></td><td><button class="btn btn-sm btn-secondary">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CUSTOMERS SECTION ===== -->
+    <div class="admin-section-wrapper" id="section-customers">
+      <div class="dashboard-header">
+        <h1>Customers</h1>
+        <p>Manage registered customers.</p>
+      </div>
+      <div class="admin-section">
+        <div class="admin-section-header">
+          <h3>Registered Users</h3>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Registered</th><th>Orders</th><th>Spent</th></tr>
+            </thead>
+            <tbody id="customers-table">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Show correct section based on nav click
+  function showSection(id) {
+    document.querySelectorAll('.admin-section-wrapper').forEach(s => s.style.display = 'none');
+    const target = document.getElementById(id);
+    if (target) target.style.display = 'block';
+    document.querySelectorAll('.dashboard-nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.section === id);
+    });
+  }
+  
+  document.querySelectorAll('.dashboard-nav a[data-section]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      showSection(link.dataset.section);
+    });
+  });
+  
+  // Show first section by default
+  showSection('section-overview');
+
+  // Load admin name
+  const user = JSON.parse(localStorage.getItem('sn_current_user') || '{"name":"Admin"}');
+  document.getElementById('admin-name').textContent = user.name;
+
+  // Sync product count between two stat elements
+  function syncStats() {
+    const products = JSON.parse(localStorage.getItem('sn_products') || '[]');
+    const el2 = document.getElementById('stat-products-2');
+    if (el2) el2.textContent = products.length;
+  }
+  setTimeout(syncStats, 500);
+
+  // Customers table
+  function renderCustomersTable() {
+    const tbody = document.getElementById('customers-table');
+    if (!tbody) return;
+    const users = JSON.parse(localStorage.getItem('sn_users') || '[]');
+    if (users.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:32px;">No registered users yet. <a href="register.html">Register now</a></td></tr>';
+      return;
+    }
+    tbody.innerHTML = users.map((u, i) => `
+      <tr>
+        <td style="font-weight:600;">${u.name}</td>
+        <td>${u.email}</td>
+        <td>${new Date(u.createdAt || Date.now()).toLocaleDateString('en-IN')}</td>
+        <td>${Math.floor(Math.random() * 5)}</td>
+        <td>₹${(Math.floor(Math.random() * 10000) + 500).toLocaleString('en-IN')}</td>
+      </tr>`).join('');
+  }
+  document.querySelectorAll('.dashboard-nav a[data-section="section-customers"]').forEach(l => l.addEventListener('click', renderCustomersTable));
+</script>
+</body>
+</html>
